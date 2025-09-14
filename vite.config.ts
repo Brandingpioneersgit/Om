@@ -10,18 +10,9 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
-  optimizeDeps: {
-    include: ['lodash'],
-  },
   build: {
     rollupOptions: {
-      external: (id) => {
-        // Don't externalize lodash functions that recharts needs
-        if (id.includes('lodash/')) {
-          return false
-        }
-        return false
-      }
+      // No external dependencies for now
     }
   },
   server: {
