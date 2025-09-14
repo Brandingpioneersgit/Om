@@ -6,9 +6,7 @@ import {
   TrendingUp, 
   BarChart3, 
   PlusCircle,
-  FileText,
-  Calendar,
-  CheckSquare
+  FileText
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 

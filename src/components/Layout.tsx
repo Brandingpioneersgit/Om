@@ -6,7 +6,6 @@ import {
   Building2, 
   TrendingUp, 
   BarChart3, 
-  Settings,
   LogOut 
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'

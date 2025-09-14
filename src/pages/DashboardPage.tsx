@@ -1,22 +1,14 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, PieChart, Pie, Cell } from 'recharts'
 
-const monthlyData = [
-  { name: 'Jan', employees: 20, clients: 8, leads: 15 },
-  { name: 'Feb', employees: 21, clients: 9, leads: 12 },
-  { name: 'Mar', employees: 22, clients: 10, leads: 18 },
-  { name: 'Apr', employees: 23, clients: 11, leads: 14 },
-  { name: 'May', employees: 24, clients: 12, leads: 16 },
-  { name: 'Jun', employees: 24, clients: 12, leads: 8 },
-]
-
-const leadStatusData = [
-  { name: 'New', value: 15, color: '#0088FE' },
-  { name: 'Contacted', value: 8, color: '#00C49F' },
-  { name: 'Qualified', value: 12, color: '#FFBB28' },
-  { name: 'Proposal', value: 5, color: '#FF8042' },
-  { name: 'Closed Won', value: 3, color: '#8884D8' },
-]
+// Sample data for future chart implementation
+// const monthlyData = [
+//   { name: 'Jan', employees: 20, clients: 8, leads: 15 },
+//   { name: 'Feb', employees: 21, clients: 9, leads: 12 },
+//   { name: 'Mar', employees: 22, clients: 10, leads: 18 },
+//   { name: 'Apr', employees: 23, clients: 11, leads: 14 },
+//   { name: 'May', employees: 24, clients: 12, leads: 16 },
+//   { name: 'Jun', employees: 24, clients: 12, leads: 8 },
+// ]
 
 export default function DashboardPage() {
   return (
@@ -68,9 +60,9 @@ export default function DashboardPage() {
         </Card>
       </div>
 
+      {/* Charts Placeholder */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Growth Chart */}
-        <Card className="col-span-1">
+        <Card>
           <CardHeader>
             <CardTitle>Growth Overview</CardTitle>
             <CardDescription>
@@ -78,22 +70,13 @@ export default function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={monthlyData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey="employees" fill="#8884d8" />
-                <Bar dataKey="clients" fill="#82ca9d" />
-                <Bar dataKey="leads" fill="#ffc658" />
-              </BarChart>
-            </ResponsiveContainer>
+            <div className="h-[300px] flex items-center justify-center bg-muted rounded-lg">
+              <p className="text-muted-foreground">Chart will be implemented with Recharts</p>
+            </div>
           </CardContent>
         </Card>
 
-        {/* Lead Status Distribution */}
-        <Card className="col-span-1">
+        <Card>
           <CardHeader>
             <CardTitle>Lead Status Distribution</CardTitle>
             <CardDescription>
@@ -101,25 +84,9 @@ export default function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={leadStatusData}
-                  cx="50%"
-                  cy="50%"
-                  labelLine={false}
-                  label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-                  outerRadius={80}
-                  fill="#8884d8"
-                  dataKey="value"
-                >
-                  {leadStatusData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
+            <div className="h-[300px] flex items-center justify-center bg-muted rounded-lg">
+              <p className="text-muted-foreground">Pie chart will be implemented with Recharts</p>
+            </div>
           </CardContent>
         </Card>
       </div>
@@ -133,16 +100,9 @@ export default function DashboardPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={monthlyData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
-              <YAxis />
-              <Tooltip />
-              <Line type="monotone" dataKey="employees" stroke="#8884d8" strokeWidth={2} />
-              <Line type="monotone" dataKey="clients" stroke="#82ca9d" strokeWidth={2} />
-            </LineChart>
-          </ResponsiveContainer>
+          <div className="h-[300px] flex items-center justify-center bg-muted rounded-lg">
+            <p className="text-muted-foreground">Line chart will be implemented with Recharts</p>
+          </div>
         </CardContent>
       </Card>
     </div>

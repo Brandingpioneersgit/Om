@@ -10,6 +10,20 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  optimizeDeps: {
+    include: ['lodash'],
+  },
+  build: {
+    rollupOptions: {
+      external: (id) => {
+        // Don't externalize lodash functions that recharts needs
+        if (id.includes('lodash/')) {
+          return false
+        }
+        return false
+      }
+    }
+  },
   server: {
     port: 3000,
     host: '0.0.0.0'
