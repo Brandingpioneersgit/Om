@@ -35,7 +35,7 @@ const employees = [
   },
 ]
 
-export default function EmployeePage() {
+export default function PeoplePage() {
   const [searchTerm, setSearchTerm] = useState('')
 
   const filteredEmployees = employees.filter(

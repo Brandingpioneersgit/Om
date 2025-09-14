@@ -58,7 +58,7 @@ const getStatusColor = (status: string) => {
   return colors[status as keyof typeof colors] || 'bg-gray-500'
 }
 
-export default function SalesPipelinePage() {
+export default function SalesPage() {
   const [searchTerm, setSearchTerm] = useState('')
 
   const filteredLeads = leads.filter(
