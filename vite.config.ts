@@ -13,14 +13,24 @@ export default defineConfig({
   build: {
     rollupOptions: {
       // No external dependencies for now
-    }
+    },
   },
   server: {
     port: 3000,
-    host: '0.0.0.0'
+    host: true, // Allow all hosts
+    cors: true,
+    hmr: {
+      port: 3000,
+    },
   },
   preview: {
     port: 3000,
-    host: '0.0.0.0'
-  }
+    host: true,
+    cors: true,
+    allowedHosts: [
+      'ams-pioneer.preview.emergentagent.com',
+      'localhost',
+      '127.0.0.1',
+    ],
+  },
 })
